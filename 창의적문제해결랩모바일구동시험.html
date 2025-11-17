@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>어르신 스마트폰 교실 - 교육 계획안</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        html {
+            /* 스크롤 움직임이 부자연스러울 경우, 이 속성(scroll-behavior: smooth)을 제거해 보세요. */
+            scroll-behavior: smooth; 
+        }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #fdfbf6;
+        }
+        /* 아코디언 콘텐츠 높이 조정 및 애니메이션 설정 */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-content.open {
+            /* max-height를 충분히 큰 값으로 설정하여 모든 콘텐츠를 보여줍니다. */
+            max-height: 1000px; 
+            transition: max-height 0.5s ease-in;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-icon.open {
+            transform: rotate(180deg);
+        }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, .1);
+            border-left-color: #fbbf24; /* amber-400 */
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 w-full">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-xl font-bold text-amber-600">👵👴 스마트폰 교실</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#intro" class="text-gray-600 hover:text-amber-600 px-3 py-2 rounded-md text-sm font-medium">소개</a>
+                        <a href="#lesson0" class="text-gray-600 hover:text-amber-600 px-3 py-2 rounded-md text-sm font-medium">0교시: 글꼴 설정</a>
+                        <a href="#lesson1" class="text-gray-600 hover:text-amber-600 px-3 py-2 rounded-md text-sm font-medium">1교시: 카카오톡</a>
+                        <a href="#lesson2" class="text-gray-600 hover:text-amber-600 px-3 py-2 rounded-md text-sm font-medium">2교시: 카메라</a>
+                        <a href="#lesson3" class="text-gray-600 hover:text-amber-600 px-3 py-2 rounded-md text-sm font-medium">3교시: 유튜브</a>
+                        <a href="#ai-helper" class="text-gray-600 hover:text-amber-600 px-3 py-2 rounded-md text-sm font-medium">AI 도우미</a>
+                        <a href="#conclusion" class="text-gray-600 hover:text-amber-600 px-3 py-2 rounded-md text-sm font-medium">맺음말</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-amber-500">
+                        <span class="sr-only">메뉴 열기</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#intro" class="text-gray-600 hover:bg-amber-50 hover:text-amber-600 block px-3 py-2 rounded-md text-base font-medium">소개</a>
+                <a href="#lesson0" class="text-gray-600 hover:bg-amber-50 hover:text-amber-600 block px-3 py-2 rounded-md text-base font-medium">0교시: 글꼴 설정</a>
+                <a href="#lesson1" class="text-gray-600 hover:bg-amber-50 hover:text-amber-600 block px-3 py-2 rounded-md text-base font-medium">1교시: 카카오톡</a>
+                <a href="#lesson2" class="text-gray-600 hover:bg-amber-50 hover:text-amber-600 block px-3 py-2 rounded-md text-base font-medium">2교시: 카메라</a>
+                <a href="#lesson3" class="text-gray-600 hover:bg-amber-50 hover:text-amber-600 block px-3 py-2 rounded-md text-base font-medium">3교시: 유튜브</a>
+                <a href="#ai-helper" class="text-gray-600 hover:bg-amber-50 hover:text-amber-600 block px-3 py-2 rounded-md text-base font-medium">AI 도우미</a>
+                <a href="#conclusion" class="text-gray-600 hover:bg-amber-50 hover:text-amber-600 block px-3 py-2 rounded-md text-base font-medium">맺음말</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <section id="intro" class="my-12">
+            <h1 class="text-4xl font-bold text-center text-gray-900 mb-6">👵👴 어르신을 위한 스마트폰 교실 📱</h1>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto text-center leading-relaxed">
+                안녕하세요! 스마트폰과 친구가 되어 일상을 더 즐겁게 만드는 시간입니다.
+                처음에는 조금 낯설어도, 천천히 하나씩 따라 하다 보면 금방 익숙해지실 수 있습니다. 자녀분들, 손주들과 더 가깝게 소통하고, 즐거운 여가 시간을 보내실 수 있도록 도와드릴게요!
+            </p>
+        </section>
+
+        <section id="lesson0" class="my-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2 text-center">0교시: 휴대폰 글꼴 크게 만들기 🅰️</h2>
+            <p class="text-lg text-gray-600 text-center mb-8">(부제: 휴대폰 글씨가 작아서 잘 안 보이실 때)</p>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>1. 왜 글꼴을 크게 해야 하나요?</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <p>스마트폰 글씨가 너무 작으면 눈이 쉽게 피로해지고 어깨가 아플 수 있습니다. 글씨를 내 눈에 편안한 크기로 맞추면 스마트폰을 훨씬 쾌적하게 사용하실 수 있습니다. 가장 기본적이고 중요한 설정입니다!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>2. 안드로이드 (삼성, LG) 폰에서 설정하기</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li>바탕화면에서 `[설정 (톱니바퀴 모양)]` 아이콘을 찾아 누릅니다.</li>
+                                <li>목록에서 `[디스플레이]` 메뉴를 찾아 누릅니다.</li>
+                                <li>`[글자 크기와 스타일]` (또는 '글꼴') 메뉴를 누릅니다.</li>
+                                <li>아래쪽에 있는 `[글자 크기]` 조절 막대를 손가락으로 잡고 오른쪽으로 밀어서 원하는 크기로 맞춥니다.</li>
+                                <li>글씨가 굵게 나오는 것을 원하시면 `[글자 굵게]` 항목을 켜주셔도 좋습니다.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>3. 아이폰 (애플) 폰에서 설정하기</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li>바탕화면에서 `[설정 (톱니바퀴 모양)]` 아이콘을 찾아 누릅니다.</li>
+                                <li>목록에서 `[디스플레이 및 밝기]` 메뉴를 찾아 누릅니다.</li>
+                                <li>`[텍스트 크기]` 메뉴를 누릅니다.</li>
+                                <li>아래쪽에 있는 조절 막대를 손가락으로 잡고 오른쪽으로 밀어서 원하는 크기로 맞춥니다.</li>
+                                <li>글씨를 더 굵게 보시려면, 뒤로 나와서 `[볼드체 텍스트]` 항목을 켜주시면 됩니다.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="lesson1" class="my-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2 text-center">1교시: 카카오톡 활용하기 💬</h2>
+            <p class="text-lg text-gray-600 text-center mb-8">(부제: 멀리 있는 자녀, 손주와 매일매일 소통하기)</p>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>1. 카카오톡이 뭔가요?</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li>전국민이 사용하는 노란색 편지 프로그램입니다.</li>
+                                <li>이것만 있으면 휴대폰 문자 요금 걱정 없이 자녀들과 마음껏 이야기하고 사진도 주고받을 수 있습니다.</li>
+                                <li>`[카카오톡 아이콘 그림]` 이렇게 생긴 아이콘을 찾아 눌러보세요.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>2. 자녀에게 안부 메시지(편지) 보내기</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li>카카오톡을 엽니다.</li>
+                                <li>아래쪽 `[사람 모양 아이콘]` (친구 목록)을 누릅니다.</li>
+                                <li>목록에서 편지를 보낼 자녀(예: '우리 아들', '예쁜 딸') 이름을 찾아서 누릅니다.</li>
+                                <li>`[1:1 채팅]` 또는 `[말풍선 모양 아이콘]`을 누릅니다.</li>
+                                <li>아래쪽 하얀색 빈칸 (입력창)을 손가락으로 한번 '톡' 누릅니다.</li>
+                                <li>키보드(글자판)가 올라오면 "잘 지내니?" 하고 쓰고 싶은 말을 적습니다.</li>
+                                <li>오른쪽에 있는 `[노란색 종이비행기 모양]`을 누르면 편지가 슝~ 하고 날아갑니다.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>3. 자녀가 보낸 사진 크게 보고 저장하기</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li>자녀와의 대화방에 `[사진 그림]`이 도착했습니다.</li>
+                                <li>사진을 손가락으로 한번 '톡' 누르면 화면에 꽉 차게 커집니다.</li>
+                                <li>사진이 마음에 들면, 화면 아래쪽에 있는 `[아래쪽 화살표 모양 저장 버튼]`을 누릅니다.</li>
+                                <li>이제 이 사진은 어르신의 스마트폰 '사진첩(갤러리)'에 저장되어 언제든 다시 볼 수 있습니다.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <p class="text-sm text-gray-600 bg-blue-50 p-3 rounded-lg">
+                        <strong>*(심화)*</strong> 사진 보내기, 이모티콘 보내기, 보이스톡/페이스톡 걸기 등도 추가로 가르쳐드릴 수 있습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="lesson2" class="my-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2 text-center">2교시: 카메라와 사진첩 활용하기 📸</h2>
+            <p class="text-lg text-gray-600 text-center mb-8">(부제: 오늘 본 예쁜 꽃, 맛있는 음식! 기록의 즐거움)</p>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>1. 스마트폰으로 사진 찍기</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li>스마트폰 바탕 화면에서 `[카메라 모양 아이콘]`을 찾아 누릅니다.</li>
+                                <li>찍고 싶은 대상(꽃, 풍경, 손주 얼굴)이 화면에 잘 보이도록 스마트폰을 움직여 맞춥니다.</li>
+                                <li>화면 가운데쯤 있는 `[동그란 버튼]`을 손가락으로 '찰칵' 소리가 나게 한 번 누릅니다.</li>
+                                <li>축하합니다! 사진 찍기 성공입니다.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>2. 방금 찍은 사진 확인하기</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li>카메라 화면 왼쪽 구석에 방금 찍은 사진이 `[작은 네모 그림]`으로 보입니다.</li>
+                                <li>이 작은 네모를 누르면 방금 찍은 사진을 크게 볼 수 있습니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>3. '사진첩(갤러리)'에서 내가 찍은 사진 모두 보기</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li>스마트폰 바탕 화면에서 `[갤러리]` 또는 `[사진첩]`이라고 쓰인 프로그램을 찾습니다. (보통 `[바람개비]`나 `[꽃 모양 아이콘]`)</li>
+                                <li>이곳을 누르면 내가 지금까지 찍었던 모든 사진과 동영상을 날짜별로 모아서 볼 수 있습니다.</li>
+                                <li>보고 싶은 사진을 누르면 크게 볼 수 있습니다.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <p class="text-sm text-gray-600 bg-blue-50 p-3 rounded-lg">
+                        <strong>*(심화)*</strong> 동영상 촬영하기, 화면 확대/축소하기, 셀카 찍기 등도 추가로 가르쳐드릴 수 있습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="lesson3" class="my-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2 text-center">3교시: 유튜브 활용하기 📺</h2>
+            <p class="text-lg text-gray-600 text-center mb-8">(부제: 심심할 틈이 없다! 재미있는 영상으로 여가 시간 보내기)</p>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>1. 유튜브가 뭔가요?</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li>세상의 모든 재미있는 영상(TV 프로그램, 노래, 건강 정보, 뉴스 등)이 모여있는 '무료 비디오 가게'입니다.</li>
+                                <li>`[빨간색 네모에 하얀색 재생 버튼 아이콘]` 이렇게 생긴 아이콘을 찾아 눌러보세요.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>2. 내가 보고 싶은 영상 찾아보기 (예: 나훈아 노래)</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li>유튜브를 엽니다.</li>
+                                <li>화면 위쪽에 있는 `[돋보기 모양 아이콘]` (검색 버튼)을 누릅니다.</li>
+                                <li>글자판이 올라오면 "나훈아" 또는 "나훈아 신곡"이라고 천천히 적습니다.</li>
+                                <li>글자판(키보드)에 있는 `[돋보기 버튼]`을 누릅니다.</li>
+                                <li>나훈아 님 관련 영상 목록이 쭉 나옵니다.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 text-left text-xl font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>3. 영상 골라서 보기</span>
+                        <svg class="accordion-icon w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-5 border-t border-gray-200 text-gray-700 leading-relaxed">
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li>목록에서 마음에 드는 제목이나 `[미리보기 그림]`을 골라 손가락으로 누릅니다.</li>
+                                <li>영상이 재생됩니다.</li>
+                                <li>소리가 너무 크거나 작으면, 스마트폰 옆면에 있는 `[길쭉한 버튼]` (소리 조절 버튼)으로 조절합니다.</li>
+                                <li>화면을 `[가로로 돌리면]` 더 크게 볼 수 있습니다.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pt-4">
+                    <p class="text-sm text-gray-600 bg-blue-50 p-3 rounded-lg">
+                        <strong>*(심화)*</strong> '구독' 버튼 눌러서 좋아하는 채널 모아보기, '좋아요' 누르기 등도 추가로 가르쳐드릴 수 있습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai-helper" class="my-16 p-8 bg-blue-50 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-blue-700 mb-4 text-center">🤖 AI 스마트 도우미</h2>
+            <p class="text-center text-gray-600 mb-6 max-w-2xl mx-auto">
+                스마트폰에 대해 궁금한 점이 있으신가요? 
+                여기에 편하게 질문을 적고 '질문하기' 버튼을 누르시면, AI가 어르신들의 눈높이에 맞춰 쉽게 설명해 드립니다.
+            </p>
+            <div class="max-w-2xl mx-auto">
+                <div class="mb-4">
+                    <label for="ai-prompt" class="block text-lg font-semibold text-gray-700 mb-2">질문 입력하기:</label>
+                    <textarea id="ai-prompt" rows="4" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="예) 와이파이가 무엇인가요?"></textarea>
+                </div>
+                <button id="ask-ai-button" class="w-full bg-blue-600 text-white text-lg font-bold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 transition duration-300">
+                    질문하기
+                </button>
+                <div id="ai-loading" class="hidden flex justify-center items-center mt-6">
+                    <div class="spinner"></div>
+                    <p class="ml-3 text-gray-600">AI가 답변을 생각하고 있습니다. 잠시만 기다려주세요...</p>
+                </div>
+                <div id="ai-response" class="mt-6 p-6 bg-white rounded-lg shadow-sm border border-gray-200 text-gray-700 leading-relaxed min-h-[50px]">
+                    <p class="text-gray-500">여기에 AI의 답변이 표시됩니다.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="conclusion" class="my-16 py-12 bg-gray-100 rounded-2xl">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center">맺음말</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto text-center leading-relaxed">
+                오늘 배운 내용이 조금 어렵게 느껴지시나요? 괜찮습니다!<br>
+                자주 만져보고 눌러보는 것이 가장 좋은 공부입니다.<br>
+                자녀분들에게 오늘 배운 카카오톡 메시지를 꼭 한 번 보내보세요. "사랑한다 아들아/딸아" 하고요.
+                가장 큰 응원이 될 것입니다. 궁금한 것은 언제든 다시 물어보세요!
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm">
+            <p>이 교육 계획안은 어르신들의 성공적인 스마트폰 학습을 응원합니다.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Accordion Logic ---
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('.accordion-icon');
+                    
+                    if (content.classList.contains('open')) {
+                        content.classList.remove('open');
+                        icon.classList.remove('open');
+                    } else {
+                        // Close all other accordions in the same section
+                        const parentSection = header.closest('section');
+                        if (parentSection) {
+                            parentSection.querySelectorAll('.accordion-content.open').forEach(openContent => {
+                                openContent.classList.remove('open');
+                                openContent.previousElementSibling.querySelector('.accordion-icon').classList.remove('open');
+                            });
+                        }
+                        // Open the clicked one
+                        content.classList.add('open');
+                        icon.classList.add('open');
+                    }
+                });
+            });
+
+            // --- Mobile Menu Logic ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = mobileMenuButton.querySelector('svg.block');
+            const closeIcon = mobileMenuButton.querySelector('svg.hidden');
+
+            const toggleMobileMenu = () => {
+                mobileMenu.classList.toggle('hidden');
+                openIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            };
+
+            mobileMenuButton.addEventListener('click', toggleMobileMenu);
+
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    // 모바일 메뉴 링크를 클릭하면 메뉴를 닫습니다. (스크롤 후)
+                    if (!mobileMenu.classList.contains('hidden')) {
+                         toggleMobileMenu();
+                    }
+                });
+            });
+
+            // --- Gemini API Logic ---
+            const askButton = document.getElementById('ask-ai-button');
+            const aiPrompt = document.getElementById('ai-prompt');
+            const aiResponse = document.getElementById('ai-response');
+            const aiLoading = document.getElementById('ai-loading');
+
+            const systemPrompt = "당신은 어르신들께 스마트폰 사용법을 알려드리는, 매우 친절하고 상냥한 AI 도우미입니다. 절대로 전문 용어나 어려운 단어를 쓰지 마세요. '와이파이' 같은 단어를 설명해야 한다면, '데이터 요금이 나가지 않게 해주는 공짜 인터넷 연결'처럼 비유를 들어 아주 쉽게 설명해야 합니다. 항상 어르신들을 격려하고, 답변은 천천히 따라 할 수 있도록 1단계, 2단계... 식으로 번호를 붙여 설명해주세요. 모든 답변은 한국어로, 상냥한 존댓말을 사용하세요.";
+
+            const fetchWithRetry = async (url, options, retries = 3, delay = 1000) => {
+                for (let i = 0; i < retries; i++) {
+                    try {
+                        const response = await fetch(url, options);
+                        if (response.ok) {
+                            return await response.json();
+                        }
+                    } catch (error) {
+                        // Retry on network errors
+                    }
+                    await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
+                }
+                throw new Error("API 요청에 실패했습니다.");
+            };
+
+            const callGemini = async (prompt) => {
+                aiLoading.classList.remove('hidden');
+                aiResponse.innerHTML = '<p class="text-gray-500">AI가 답변을 생각하고 있습니다. 잠시만 기다려주세요...</p>';
+                aiResponse.classList.remove('border-red-500');
+
+                const apiKey = ""; // API 키는 Canvas 환경에서 자동으로 제공됩니다.
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+
+                try {
+                    const result = await fetchWithRetry(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    // iOS Safari 등 다양한 환경에서 안정적인 결과 객체 접근을 위해 Optional Chaining 대신 일반 if 문 사용
+                    let responseText = null;
+                    if (result && result.candidates && result.candidates.length > 0) {
+                        const candidate = result.candidates[0];
+                        if (candidate.content && candidate.content.parts && candidate.content.parts.length > 0) {
+                            responseText = candidate.content.parts[0].text;
+                        }
+                    }
+
+                    if (responseText) {
+                        aiResponse.innerHTML = responseText.replace(/\n/g, '<br>');
+                    } else {
+                        // AI가 응답을 생성하지 못한 경우
+                        throw new Error("AI가 답변을 생성하지 못했습니다.");
+                    }
+
+                } catch (error) {
+                    aiResponse.innerHTML = `<p class="text-red-600 font-semibold">죄송합니다. 답변을 가져오는 중에 오류가 발생했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.</p>`;
+                    aiResponse.classList.add('border-red-500');
+                } finally {
+                    aiLoading.classList.add('hidden');
+                }
+            };
+
+            askButton.addEventListener('click', () => {
+                const prompt = aiPrompt.value;
+                if (!prompt.trim()) {
+                    aiResponse.innerHTML = `<p class="text-red-600 font-semibold">질문 내용을 입력해주세요.</p>`;
+                    aiResponse.classList.add('border-red-500');
+                    return;
+                }
+                callGemini(prompt);
+            });
+        });
+    </script>
+
+</body>
+</html>
